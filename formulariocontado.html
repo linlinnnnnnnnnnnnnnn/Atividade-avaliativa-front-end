@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Painel - Formulário de Contato</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Menu lateral -->
+  <aside class="sidebar">
+    <h2 class="logo">Dashboard</h2>
+    <nav>
+      <ul>
+        <li><a href="#">📦 Produtos</a></li>
+        <li><a href="#">👥 Clientes</a></li>
+        <li><a href="#">📩 Contatos</a></li>
+        <li><a href="#">⚙ Configurações</a></li>
+      </ul>
+    </nav>
+  </aside>
+
+  <!-- Conteúdo principal -->
+  <main class="main-content">
+    <header class="topbar">
+      <h1>Formulário de Contato</h1>
+    </header>
+
+    <section class="form-section">
+      <form id="contatoForm" class="form">
+        <label for="nome">Nome:</label>
+        <input type="text" id="nome" name="nome" required>
+
+        <label for="email">E-mail:</label>
+        <input type="email" id="email" name="email" required>
+
+        <label for="mensagem">Mensagem:</label>
+        <textarea id="mensagem" name="mensagem" required></textarea>
+
+        <button type="submit">Enviar</button>
+      </form>
+      <p id="status" class="status"></p>
+    </section>
+  </main>
+
+  <script>
+    const form = document.getElementById("contatoForm");
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+
+      const data = {
+        nome: document.getElementById("nome").value,
+        email: document.getElementById("email").value,
+        mensagem: document.getElementById("mensagem").value
+      };
+
+      const response = await fetch("http://localhost:3000/api/contato", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(data)
+      });
+
+      const result = await response.json();
+      document.getElementById("status").innerText = result.message;
+    });
+  </script>
+</body>
+</html>
+
+
+
